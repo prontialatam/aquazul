@@ -22,26 +22,6 @@ if (heroFrames.length === 2) {
   else heroFrames[1].addEventListener('load', startHero, {once: true});
   motionPreference.addEventListener('change', startHero);
 }
-const photoDialog = document.querySelector('#photo-dialog');
-let photoTrigger;
-document.querySelectorAll('[data-photo]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    photoTrigger = link;
-    const full = document.querySelector('#photo-full');
-    full.src = link.href;
-    full.alt = link.dataset.caption;
-    document.querySelector('#photo-caption').textContent = link.dataset.caption;
-    photoDialog.showModal();
-  });
-});
-photoDialog.querySelector('.photo-close').addEventListener('click', () => photoDialog.close());
-photoDialog.addEventListener('close', () => photoTrigger?.focus());
-photoDialog.addEventListener('click', event => {
-  if (event.target !== photoDialog) return;
-  const bounds = photoDialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) photoDialog.close();
-});
 const studyTiles = [...document.querySelectorAll('[data-study]')];
 let selectedStudy = 0;
 function chooseStudy(index) {

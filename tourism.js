@@ -5,7 +5,10 @@
   const tabs = [...tablist.querySelectorAll('[data-tourism-tab]')];
   const panels = [...section.querySelectorAll('[data-tourism-panel]')];
 
+  let selectedTab = 0;
   function selectTab(index, focus = false) {
+    const changed = index !== selectedTab;
+    selectedTab = index;
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
@@ -13,6 +16,7 @@
       panels[i].classList.toggle('is-current', i === index);
     });
     if (focus) tabs[index].focus();
+    if (changed) section.dispatchEvent(new Event('tourism-tab-change'));
   }
   tablist.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {

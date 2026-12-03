@@ -23,6 +23,23 @@
   let loadScript;
   let expiresTimer;
   let focusReturn;
+  const tourismSection = document.querySelector('#turismo-dental');
+  const canMeasure = () => loaded && choice?.analytics && choice.expiresAt > Date.now();
+
+  function measureTourism(eventName) {
+    if (canMeasure()) window.gtag('event', eventName);
+  }
+  function observeTourism() {
+    const heading = tourismSection?.querySelector('#tourism-title');
+    if (!heading || !('IntersectionObserver' in window)) return;
+    const eventName = tourismSection.hasAttribute('data-tourism-page') ? 'visitor_guide_page_view' : 'visitor_guide_view';
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+      observer.disconnect();
+      measureTourism(eventName);
+    }, {threshold: 0.5});
+    observer.observe(heading);
+  }
   const disable = () => { window['ga-disable-' + id] = true; };
   function clearAnalyticsCookies() {
     document.cookie.split(';').forEach(entry => {
@@ -78,6 +95,7 @@
     loadScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     loadScript.referrerPolicy = 'origin';
     document.head.append(loadScript);
+    observeTourism();
     clearTimeout(expiresTimer);
     function expire() {
       const remaining = choice.expiresAt - Date.now();
@@ -134,15 +152,20 @@
     const rect = panel.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
   });
+  tourismSection?.addEventListener('tourism-tab-change', () => measureTourism('visitor_guide_topic'));
+  tourismSection?.addEventListener('click', event => {
+    if (event.target.closest('[data-tourism-guide]')) measureTourism('visitor_guide_open');
+    if (event.target.closest('[data-book]')) measureTourism('visitor_guide_plan');
+  });
   document.addEventListener('click', event => {
-    if (!choice?.analytics || choice.expiresAt <= Date.now() || !loaded) return;
+    if (!canMeasure()) return;
     const link = event.target.closest('a[href]');
     const href = link?.getAttribute('href') || '';
     const channel = /^https:\/\/wa\.me\//.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : '';
     if (channel) window.gtag('event', 'contact_click', {channel});
   }, {capture: true});
   document.querySelector('#booking-form')?.addEventListener('submit', () => {
-    if (choice?.analytics && choice.expiresAt > Date.now() && loaded) window.gtag('event', 'contact_click', {channel: 'whatsapp'});
+    if (canMeasure()) window.gtag('event', 'contact_click', {channel: 'whatsapp'});
   }, {capture: true});
   window.addEventListener('storage', event => {
     if (event.key !== key) return;

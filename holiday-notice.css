@@ -37,6 +37,23 @@
   outline-offset: -3px;
 }
 
+.holiday-notice-image {
+  position: relative;
+}
+
+.holiday-notice-whatsapp {
+  position: absolute;
+  /* Match the WhatsApp panel in the supplied 1092 × 1389 artwork. */
+  inset: 71.1% 6.1% 16.3% 36.1%;
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.holiday-notice-whatsapp:focus-visible {
+  outline: 3px solid #007398;
+  outline-offset: -3px;
+}
+
 .holiday-notice-art {
   display: block;
   width: 100%;

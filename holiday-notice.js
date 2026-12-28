@@ -9,9 +9,18 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'holiday-notice';
   dialog.setAttribute('aria-label', english ? 'Aquazul holiday notice' : 'Aviso navideño de Aquazul');
-  dialog.innerHTML = '<div class="holiday-notice-controls"><button class="holiday-notice-close" type="button" autofocus>×</button></div><img class="holiday-notice-art" width="1092" height="1389" decoding="async">';
+  dialog.innerHTML = `
+    <div class="holiday-notice-controls">
+      <button class="holiday-notice-close" type="button" autofocus>×</button>
+    </div>
+    <div class="holiday-notice-image">
+      <img class="holiday-notice-art" width="1092" height="1389" decoding="async">
+      <a class="holiday-notice-whatsapp" href="https://wa.me/18097707289" target="_blank" rel="noopener noreferrer"></a>
+    </div>`;
   const closeButton = dialog.querySelector('button');
   closeButton.setAttribute('aria-label', english ? 'Close notice' : 'Cerrar aviso');
+  const whatsapp = dialog.querySelector('.holiday-notice-whatsapp');
+  whatsapp.setAttribute('aria-label', english ? 'Emergencies via WhatsApp' : 'Emergencias por WhatsApp');
   const art = dialog.querySelector('img');
   art.alt = english
     ? 'Aquazul is taking a holiday break from December 23 to January 5. Emergencies via WhatsApp at +1 (809) 770 7289.'
@@ -58,6 +67,11 @@
   closeButton.addEventListener('click', dismiss);
   dialog.addEventListener('close', dismiss);
   dialog.addEventListener('click', event => {
+    if (Date.now() >= expiresAt) {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
     if (event.target !== dialog) return;
     const {left, right, top, bottom} = dialog.getBoundingClientRect();
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dismiss();

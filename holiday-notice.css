@@ -1,7 +1,8 @@
 .holiday-notice {
   --notice-controls: 48px;
+  --greeting-space: 156px;
   width: min(540px, calc(100vw - 24px));
-  width: min(540px, calc(100vw - 24px), calc((100dvh - 24px - var(--notice-controls)) * 1092 / 1389));
+  width: min(540px, calc(100vw - 24px), calc((100dvh - 24px - var(--notice-controls) - var(--greeting-space)) * 1092 / 1389));
   max-width: none;
   max-height: calc(100vh - 24px);
   max-height: calc(100dvh - 24px);
@@ -63,3 +64,48 @@
 .holiday-notice-open {
   overflow: hidden;
 }
+
+.holiday-notice .holiday-greeting {
+  container-type: inline-size;
+  padding: 11px 16px 14px;
+  text-align: center;
+  background: linear-gradient(180deg, #fafdff, #e8f8fe);
+}
+.holiday-notice .holiday-greeting h2 {
+  margin: 0 0 7px;
+  color: #083764;
+  font-size: 26px;
+  font-size: clamp(22px, 10cqi, 38px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}
+.holiday-notice .holiday-greeting h2 span { color: #007aab; }
+.holiday-notice .holiday-greeting h2 .holiday-notice .holiday-greeting-firework {
+  display: inline-block;
+  margin-left: .06em;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", emoji;
+  font-size: .77em;
+  vertical-align: .08em;
+}
+.holiday-notice .holiday-greeting p {
+  max-width: 33em;
+  margin: 0 auto;
+  color: #123d5b;
+  font-size: clamp(13px, 2.5vw, 15px);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+.holiday-notice .holiday-greeting strong {
+  color: #006488;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.holiday-notice .holiday-greeting .holiday-notice .holiday-greeting-signoff {
+  margin-top: 7px;
+  color: #315371;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (max-width: 420px) { .holiday-notice { --greeting-space: 142px; } }
+@media (max-height: 460px) { .holiday-notice { width: min(330px, calc(100vw - 24px)); } }

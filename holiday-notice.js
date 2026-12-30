@@ -6,6 +6,19 @@
   if (Date.now() >= expiresAt || typeof HTMLDialogElement === 'undefined') return;
 
   const english = document.documentElement.lang === 'en';
+  const greeting = english ? {
+    title: 'Happy',
+    health: 'Good health to enjoy life.',
+    joy: 'Joy to share.',
+    smiles: 'And a thousand moments to make you smile.',
+    signoff: 'Warm wishes from the Aquazul team.'
+  } : {
+    title: '¡Feliz Año',
+    health: 'Salud para disfrutar.',
+    joy: 'Alegría para compartir.',
+    smiles: 'Y mil momentos que te hagan sonreír.',
+    signoff: 'Con cariño, el equipo de Aquazul.'
+  };
   const dialog = document.createElement('dialog');
   dialog.className = 'holiday-notice';
   dialog.setAttribute('aria-label', english ? 'Aquazul holiday notice' : 'Aviso navideño de Aquazul');
@@ -16,6 +29,11 @@
     <div class="holiday-notice-image">
       <img class="holiday-notice-art" width="1092" height="1389" decoding="async">
       <a class="holiday-notice-whatsapp" href="https://wa.me/18097707289" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <div class="holiday-greeting">
+      <h2>${greeting.title} <span>2027!</span> <span class="holiday-greeting-firework">🎆</span></h2>
+      <p><strong>${greeting.health}</strong> <strong>${greeting.joy}</strong><br>${greeting.smiles}</p>
+      <p class="holiday-greeting-signoff">${greeting.signoff}</p>
     </div>`;
   const closeButton = dialog.querySelector('button');
   closeButton.setAttribute('aria-label', english ? 'Close notice' : 'Cerrar aviso');
